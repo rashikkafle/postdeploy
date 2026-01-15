@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Document</title>
+</head>
+<body>
+    <div class="bg-zinc-300 w-screen h-screen border-1 p-3 border-zinc-500 m-0">
+           <p > welcomee,<%= user.username %></p>
+           <img class="h-9 w-9 rounded-md" src="/images/uploads/<%= user.profilepic %>">
+       <form class="" action="/post" method="post">
+          <textarea class="resize-none m-2 p-2 border-2 border-zinc-600 rounded-md text-white bg-zinc-400" placeholder="Whats on your mind?" name="content"></textarea>
+          <input class="bg-blue-300 rounded-md  p-1 m-2"  type="submit" value="create">
+    </form>
+<div>
+        <% posts.forEach((post)=>{ %>
+              <div class="border-1 border-zinc-400 m-2 mb-3 p-2 rounded-md bg-zinc-400 text-white">
+                     <p class="mb-3"> <%=post.user.username %>: <%=post.content %></p>
+                     <a href="./like/<%=post._id%>" class="text-blue-300 "><%= post.likes.includes(user._id)  ? "unlike" :"like "%></a>
+                       <p><%=post.likes.length %></p>
+                     <% if(user.email == post.user.email){%>
+                  <a href="./update/<%=post._id%>" class="text-zinc-200 px-4">edit</a>
+
+                     <a href="./delete/<%=post._id%>" class="text-red-200"> Delete</a>
+                     <%}%>
+              </div>
+
+            <%})%>
+</div>
+   
+    </div>
+      
+</body>
+</html>
